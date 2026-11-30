@@ -1,0 +1,13 @@
+.price{
+    color: red;
+    font-weight: bold;
+}
+
+.high-price {
+    color: red;
+    font-weight: bold;
+}
+
+.low-price {
+    color: green;
+}

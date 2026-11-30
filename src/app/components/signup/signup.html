@@ -46,6 +46,41 @@
         <div>
             <label for="pwd">Mot de passe :</label>
             <input type="password" id="pwd" formControlName="pwd" placeholder="Votre mot de passe" required>
+            <!-- Msg d'erreur -->
+            @if (signupForm.get("pwd")?.invalid && (signupForm.get("pwd")?.touched || signupForm.get("pwd")?.dirty)) {
+            @if (signupForm.get("pwd")?.errors?.['required']) {
+            <div class="text-danger">
+                Ce champ est obligatoire
+            </div>
+            } @else if (signupForm.get("pwd")?.errors?.['minlength'] || signupForm.get("pwd")?.errors?.['maxlength']) {
+            <div class="text-danger">
+                Le mot de passe doit etre entre 6 et 10 caractères
+            </div>
+            }
+            }
+        
+        </div>
+
+        <div>
+            <label for="confirmPwd">Confirmer le Mot de passe :</label>
+            <input type="password" id="confirmPwd" formControlName="confirmPwd" placeholder="Confirmer votre mot de passe" required>
+            <!-- Msg d'erreur -->
+            @if (signupForm.get('confirmPwd')?.invalid && (signupForm.get('confirmPwd')?.touched ||
+            signupForm.get('confirmPwd')?.dirty)) {
+            @if (signupForm.get('confirmPwd')?.errors?.['required']) {
+            <div class="text-danger">
+                Ce champ est obligatoire
+            </div>
+            }
+            }
+            @if (signupForm.hasError('passwordMismatch') &&
+            (signupForm.get('confirmPwd')?.touched ||
+            signupForm.get('confirmPwd')?.dirty)) {
+            
+            <div class="text-danger">
+                Les mots de passe ne sont pas identiques
+            </div>
+            }
         </div>
     </fieldset>
 
@@ -64,6 +99,13 @@
 
         <input type="radio" id="autre" formControlName="gender" name="gender" value="autre">
         <label for="autre">Autre</label>
+
+        <!-- Msg d'erreur -->
+         @if (signupForm.get('gender')?.invalid && (signupForm.get('gender')?.touched || signupForm.get('gender')?.dirty)) {
+            <div class="text-danger">
+                Ce champ est obligatoire
+            </div>
+         }
     </fieldset>
 
     <!-- checkbox -->
@@ -84,6 +126,12 @@
             <option value="france">France</option>
             <option value="tunisie">Tunisie</option>
         </select>
+        <!-- Msg d'erreur -->
+         @if (signupForm.get('country')?.invalid && (signupForm.get('country')?.touched || signupForm.get('country')?.dirty)) {
+            <div class="text-danger">
+                Ce champ est obligatoire
+            </div>
+         }
     </div>
     <!-- </fieldset> -->
     <button type="submit" [disabled]="signupForm.invalid">S'inscrire</button>

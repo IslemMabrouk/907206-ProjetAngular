@@ -25,7 +25,13 @@
             <th scope="row">{{ product.id }}</th>
             <td>{{ product.name }}</td>
             <td>{{ product.description }}</td>
-            <td>{{ product.price }}£</td>
+            <!-- <td  [style.color]="product.price>20 ? 'red' : 'green'"
+                 [style.font-weight] ="product.price>20? 'bold' : 'normal'">
+                 {{ product.price }}£</td> -->
+            <td [style]="getPriceStyle(product.price)">{{ product.price }}£</td>
+            <!-- <td [class]="product.price>20 ? 'high-price' : 'low-price'">
+                {{ product.price }}£
+            </td> -->
             <td>
                 <button type="button" class="btn btn-primary" (click)="display(product.id)" >Voir Details</button>
                 <button type="button" class="btn btn-success" (click)="goToEdit(product.id)">Modifier</button>

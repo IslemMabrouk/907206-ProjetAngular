@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
@@ -21,11 +21,29 @@ export class Signup {
       userName : ['', [Validators.required, Validators.minLength(3)]],
       email : ['', [Validators.required, Validators.email]],
       pwd : ['', [Validators.required, Validators.minLength(6), Validators.maxLength(10)]],
+      confirmPwd : ['', Validators.required],
       gender : ['', Validators.required],
       country: ['', Validators.required],
       clothes:[false],
       accessoires:[false]
-    });
+    },
+    {
+      validators: this.passwordMatchValidator
+    }
+  );
+  }
+
+  // AbstractControl : Répresente un controle Angular, ici FormGroup
+  passwordMatchValidator(signupForm: AbstractControl){
+    // Récupérer le mdp/confimre mdp
+    const pwd =signupForm.get('pwd')?.value;
+    const confimrPwd = signupForm.get('confirmPwd')?.value;
+
+    // Vérifier s'ils sont identiques
+    if (pwd !== confimrPwd){ return {passwordMismatch:true}};    
+
+    // les 2 mdps sont identiques
+    return null;
   }
 
   signup(){
@@ -39,7 +57,7 @@ export class Signup {
     // Créer l'obj final
     const userFinal= {
       userName : formValue.userName,
-      emil : formValue.email,
+      email : formValue.email,
       pwd : formValue.pwd,
       gender : formValue.gender,
       interests,
