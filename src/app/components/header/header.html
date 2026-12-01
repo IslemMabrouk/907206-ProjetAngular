@@ -31,18 +31,28 @@
                             <li><a class="dropdown-item" routerLink="/admin">Admin</a></li>
                         </ul>
                     </li>
+                    <!-- Si l'utilisateur NON connecté -->
+                     @if (!getConnectedUser()) {
                     <li class="nav-item">
                         <a routerLink="/signup">Inscription</a>
                     </li>
                     <li class="nav-item">
                         <a routerLink="signin">Connexion</a>
                     </li>
-                    <li class="nav-item">
-                        <a routerLink="">Panier</a>
-                    </li>
+                    }
                     <li class="nav-item">
                         <a routerLink="">Contact</a>
                     </li>
+                    <!-- si l'utilisateur est connecté -->
+                    @if (getConnectedUser()) {
+                    <li class="user-menu">
+                        <span>Bonjour {{getConnectedUser().userName}}</span>
+                        <div>
+                        <i class="fa-solid fa-cart-arrow-down" title="Voir mon panier"></i>
+                        </div>
+                        <button (click)="logout()">Déconnexion</button>
+                    </li>
+                    }
                 </ul>
             </div>
         </div>

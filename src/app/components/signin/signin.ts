@@ -37,6 +37,7 @@ signin(){
   console.log(user);
   
   if (user) {
+    localStorage.setItem('connectedUser', JSON.stringify(user));
     this.router.navigate(['']);
   } else {
     this.errorMsg = "Email ou Mot de passe incorrect";
