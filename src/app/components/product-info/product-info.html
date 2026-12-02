@@ -6,7 +6,7 @@
                 <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
                     <div class="carousel-inner">
                         <div class="carousel-item active">
-                            <img src="../assets/images/chemise-homme.webp" class="d-block w-100" alt="...">
+                            <img [src]="product.imgURL" class="d-block w-100" alt="...">
                         </div>
                         <div class="carousel-item">
                             <img src="../assets/images/jean-homme.jfif" class="d-block w-100" alt="...">
@@ -29,9 +29,9 @@
             </div>
 
             <div class="col-12 col-md-4">
-                <h2>Chemise Homme</h2>
-                <p>Description pour Notre produit</p>
-                <p>Prix : 20£</p>
+                <h2>{{product.name}}</h2>
+                <p>{{product.description}}</p>
+                <p>Prix : {{product.price}}£</p>
                 <button type="button">Ajouter au panier</button>
             </div>
         </div>
@@ -39,60 +39,4 @@
 </section>
 
 <!-- Section Avis clients -->
-<section>
-    <div class="container mt-5">
-
-        <h3>Avis de nos clients</h3>
-
-        <p>Découvrez les retours de nos clients sur ce produit.</p>
-
-        <div class="row">
-
-            <!-- Avis 1 -->
-            <div class="col-md-4 mb-3">
-                <div class="card p-3">
-                    <h5>Randy</h5>
-                    <p class="text-warning">★★★★★</p>
-                    <p>
-                        Très bonne qualité, je recommande !
-                        Le tissu est agréable.
-                    </p>
-                    <small class="text-muted">
-                        Publié le 20/11/2026
-                    </small>
-                </div>
-            </div>
-
-            <!-- Avis 2 -->
-            <div class="col-md-4 mb-3">
-                <div class="card p-3">
-                    <h5>Marrion</h5>
-                    <p class="text-warning">★★★★☆</p>
-                    <p>
-                        Belle chemise, livraison rapide.
-                        Je suis satisfaite.
-                    </p>
-                    <small class="text-muted">
-                        Publié le 22/11/2026
-                    </small>
-                </div>
-            </div>
-
-            <!-- Avis 3 -->
-            <div class="col-md-4 mb-3">
-                <div class="card p-3">
-                    <h5>Rhiannone</h5>
-                    <p class="text-warning">★★★☆☆</p>
-                    <p>
-                        Produit conforme à la description.
-                    </p>
-                    <small class="text-muted">
-                        Publié le 25/11/2026
-                    </small>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
+<app-reviews></app-reviews>

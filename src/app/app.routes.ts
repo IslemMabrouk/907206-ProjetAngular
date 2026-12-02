@@ -14,7 +14,7 @@ export const routes: Routes = [
     { path: "about", component:About},
     { path:"addProduct", component:AddProduct},
     { path:"admin", component:Admin},
-    { path:"productInfo", component:ProductInfo},
+    { path:"productInfo/:id", component:ProductInfo},
     { path:"editProduct", component:AddProduct},
     { path:"signup", component:Signup},
     { path:"signin", component:Signin}

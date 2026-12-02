@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -9,5 +9,11 @@ import { Component, Input } from '@angular/core';
 export class ProductCard {
 
  @Input() obj:any;
+ @Output() deleteProd = new EventEmitter;
+
+
+ delete(id:any){
+  this.deleteProd.emit(id);
+ }
 
 }

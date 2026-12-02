@@ -15,4 +15,17 @@ export class Products {
     this.products = JSON.parse(localStorage.getItem('productsList') || '[]');
     console.log(this.products);
   }
+
+  onDeleteProduct(id:any){
+    console.log("Hello from products.ts", id);
+    // Supprimer le produit
+    // filter(): méthode JS permet de parcourir un tableau et de créer un nouveau tableau contennat uniqument les éléments qui respectent une condition
+    let productsList = this.products.filter((product:any)=> product.id !== id);
+    // Mettre à jour du LS
+    localStorage.setItem('productsList', JSON.stringify(productsList));
+
+    // Mettre à jour la liste affiché dns le comp
+    this.products = productsList;
+
+  }
 }

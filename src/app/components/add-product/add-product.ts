@@ -16,6 +16,7 @@ export class AddProduct {
     console.log(this.product);
 
     // Ajouter le nouveau produit
+    this.product.id = Date.now();
     this.products = JSON.parse(localStorage.getItem("productsList") || "[]") ;
     this.products.push(this.product);
     localStorage.setItem("productsList", JSON.stringify(this.products));

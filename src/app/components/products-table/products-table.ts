@@ -13,20 +13,13 @@ export class ProductsTable {
   private router = inject(Router);
   isConnected:boolean=true;
 
-  productsTab:any[]=[
-    {
-      id:1, name:"Produit 1", description : "description du produit 1", price:20
-    },
-    {
-      id:2, name:"Produit 2", description : "description du produit 2", price:50
-    }, 
-    {
-      id:3, name:"Produit 3", description : "description du produit 3", price:15
-    },
-    {
-      id:4, name:"Produit 4", description : "description du produit 4", price:10
-    }
-  ];
+  productsTab:any[]=[];
+
+  ngOnInit(){
+    this.productsTab =JSON.parse(localStorage.getItem('productsList') || '[]');
+    console.log(this.productsTab);
+    
+  }
 
   getPriceStyle(price:number){
     if (price<= 10) {
@@ -39,7 +32,7 @@ export class ProductsTable {
   }
 
   display(id:any){
-    this.router.navigate(["/productInfo"]);
+    this.router.navigate(["/productInfo", id]);
   }
 
   goToEdit(id:any){
