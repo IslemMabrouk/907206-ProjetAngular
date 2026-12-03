@@ -1,9 +1,13 @@
 <section class="products-list">
-    <h2 id="products" class="testH2">Nos Produits</h2>
-
+    <!-- <h2 id="products" class="testH2">{{'nos produits' | titlecase}}</h2> -->
+     <h2 id="products" class="testH2">{{'nos produits' | transform}}</h2>
+     <h3>{{actualDate | date: 'yyyy/MM/dd hh:mm'}}</h3>
+     <h3>{{actualDate | date: 'shortDate'}}</h3>
     <div class="products-container"> <!-- Flex Container -->
         @for (p of products; track $index) {
         <app-product-card [obj]="p" (deleteProd)="onDeleteProduct($event)"></app-product-card>
         }
     </div>
 </section>
+
+<div>{{products | json}}</div>

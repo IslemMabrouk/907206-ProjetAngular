@@ -1,8 +1,8 @@
 <article class="product-card">
     <i class="fa-solid fa-trash" (click)="delete(obj.id)"></i>
-    <h3 class="titreH3">{{ obj.name }}</h3>
+    <h3 class="titreH3">{{ obj.name | titlecase }}</h3>
     <img [src]="obj.imgURL" [alt]="obj.name">
     <p>{{obj.description}}</p>
-    <p class="prix">Prix :{{obj.price}} £</p>
+    <p class="prix">Prix :{{obj.price | currency : 'TND'}} </p>
     <button type="button">Ajouter au panier</button>
 </article>

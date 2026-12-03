@@ -1,7 +1,8 @@
+import { CurrencyPipe, TitleCasePipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  imports: [],
+  imports: [TitleCasePipe, CurrencyPipe],
   selector: 'app-product-card',
   styleUrl: './product-card.css',
   templateUrl: './product-card.html',

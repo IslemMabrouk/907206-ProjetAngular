@@ -136,3 +136,6 @@
     <!-- </fieldset> -->
     <button type="submit" [disabled]="signupForm.invalid" [class.btn-disabled]="signupForm.invalid">S'inscrire</button>
 </form>
+
+{{ signupForm.value | json}} <br>
+{{ signupForm.valid | json}}

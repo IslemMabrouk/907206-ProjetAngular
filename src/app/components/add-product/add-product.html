@@ -1,5 +1,5 @@
-<form id="formProduct"  class="form" #productForm="ngForm" (ngSubmit)="addProduct(productForm)">
-    <h2>Ajout Produit</h2>
+<form id="formProduct"  class="form" #productForm="ngForm" (ngSubmit)="addOrEditProduct(productForm)">
+    <h2>{{ productID ? 'Modifier Produit': 'Ajout Produit'}}</h2>
 
     <div>
         <label for="nom">Nom :</label>
@@ -31,5 +31,5 @@
         <input type="text" id="imgURL" [(ngModel)]="product.imgURL" name="imgURL" placeholder="L'img de votre produit" required>
     </div>
 
-    <button type="submit">Ajouter</button>
+    <button type="submit">{{ productID ? 'Modifier': 'Ajouter'}}</button>
 </form>

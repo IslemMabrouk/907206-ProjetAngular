@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
+import { DatePipe, JsonPipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
+import { TransformPipe } from '../../pipes/transform-pipe';
 
 @Component({
-  imports: [ProductCard],
+  imports: [ProductCard, TitleCasePipe, UpperCasePipe, DatePipe, JsonPipe, TransformPipe],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',
@@ -10,6 +12,7 @@ import { ProductCard } from '../product-card/product-card';
 export class Products {
 
   products:any[]=[];
+  actualDate:Date= new Date(); 
 
   ngOnInit(){
     this.products = JSON.parse(localStorage.getItem('productsList') || '[]');

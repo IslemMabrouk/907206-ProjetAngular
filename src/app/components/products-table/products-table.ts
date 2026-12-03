@@ -36,7 +36,7 @@ export class ProductsTable {
   }
 
   goToEdit(id:any){
-    this.router.navigate(["/editProduct"]);
+    this.router.navigate(["/editProduct",id]);
   }
 
   deleteproduct(id:any){
