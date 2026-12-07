@@ -16,4 +16,7 @@ export class Reviews {
     {userName:"Rhiannone", review:"Trés bonne qualité !", date:"01/03/2026"},
   ]
 
+  onDeleteReview(id:any){
+    alert("Review Card deleted with success! : " + id)
+  }
 }

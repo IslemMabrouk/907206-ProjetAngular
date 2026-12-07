@@ -9,7 +9,7 @@
             <!-- Avis Card -->
             @for (r of reviewsTab; track $index) {
             <div class="col-md-4 mb-3">
-                <app-review-card [reviewInput]="r"></app-review-card>
+                <app-review-card [reviewInput]="r" (deleteReviewcard)="onDeleteReview($event)"></app-review-card>
             </div>
             }
         </div>

@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
 import { DatePipe, JsonPipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { TransformPipe } from '../../pipes/transform-pipe';
+import { ReversePipe } from '../../pipes/reverse-pipe';
 
 @Component({
-  imports: [ProductCard, TitleCasePipe, UpperCasePipe, DatePipe, JsonPipe, TransformPipe],
+  imports: [ProductCard, TitleCasePipe, UpperCasePipe, DatePipe, JsonPipe, TransformPipe, ReversePipe],
   selector: 'app-products',
   styleUrl: './products.css',
   templateUrl: './products.html',

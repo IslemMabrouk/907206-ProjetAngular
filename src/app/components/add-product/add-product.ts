@@ -37,14 +37,15 @@ export class AddProduct {
       // let tab =[1,2,3,4];
       // tab[2] = 5;
       // console.log(tab);
+      localStorage.setItem("productsList", JSON.stringify(this.products));
       alert("Produit Modifier !")
     } else{
     // Ajouter un nouveau produit
     this.product.id = Date.now();
     this.products.push(this.product);
+    localStorage.setItem("productsList", JSON.stringify(this.products));
     alert("Produit ajouté!");
     productForm.resetForm();
     }
-    localStorage.setItem("productsList", JSON.stringify(this.products));
   }
 }

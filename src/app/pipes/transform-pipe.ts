@@ -7,4 +7,5 @@ export class TransformPipe implements PipeTransform {
   transform(ch:string):string {
     return ch.replace(/[aeiouy]/gi, '*');
   }
+
 }
