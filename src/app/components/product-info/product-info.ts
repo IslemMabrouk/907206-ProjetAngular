@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { Reviews } from '../reviews/reviews';
 import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../../services/product-service';
 
 @Component({
   imports: [Reviews],
@@ -11,6 +12,8 @@ import { ActivatedRoute } from '@angular/router';
 export class ProductInfo {
 
   private activatedRoute = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+  private cdr = inject(ChangeDetectorRef);
 
   productID:any;
   products:any[]=[];
@@ -21,10 +24,22 @@ export class ProductInfo {
     this.productID = this.activatedRoute.snapshot.paramMap.get('id');
     console.log("productId : ",this.productID);
 
+    this.productService.getProductById(this.productID).subscribe({
+      next : (res:any)=> {
+        this.product = res;
+        this.cdr.detectChanges();
+      },
+      error : (err) => {
+        console.log(err);
+        alert("Erreur récupération produit");
+      }
+    })
+
+
     // Récupération de la liste des produits
-    this.products = JSON.parse(localStorage.getItem('productsList') || '[]');
-    this.product = this.products.find((p:any) => p.id == this.productID);
-    console.log( this.product);
+    // this.products = JSON.parse(localStorage.getItem('productsList') || '[]');
+    // this.product = this.products.find((p:any) => p.id == this.productID);
+    // console.log( this.product);
     
   }
 

@@ -2,7 +2,7 @@ import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { userService } from '../../services/user-service';
+import { UserService } from '../../services/user-service';
 
 @Component({
   imports: [ReactiveFormsModule, JsonPipe],
@@ -14,7 +14,7 @@ export class Signup {
 
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
-  private userService =inject(userService);
+  private userService =inject(UserService);
 
   signupForm!:FormGroup;
   users:any[]=[];

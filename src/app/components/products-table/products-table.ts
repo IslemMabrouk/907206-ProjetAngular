@@ -20,22 +20,23 @@ export class ProductsTable {
 
   ngOnInit(){
     // this.productsTab =JSON.parse(localStorage.getItem('productsList') || '[]');
-     this.productService.getAllProducts().subscribe({
-      next : (res:any) =>{
-        console.log("reponse : ",res);
-        
+    this.loadProducts();
+    
+  }
+
+  loadProducts() {
+    this.productService.getAllProducts().subscribe({
+      next: (res: any) => {
+        console.log("reponse : ", res);
+
         this.productsTab.set(res);
       },
-      error : (err) => {
+      error: (err) => {
         console.log(err);
         alert("Erreur recupération de la liste des produits");
       }
     })
-   
-    
   }
-
-
 
   getPriceStyle(price:number){
     if (price<= 10) {
@@ -47,15 +48,24 @@ export class ProductsTable {
     }
   }
 
-  display(id:any){
+  display(id:string){
     this.router.navigate(["/productInfo", id]);
   }
 
-  goToEdit(id:any){
+  goToEdit(id:string){
     this.router.navigate(["/editProduct",id]);
   }
 
-  deleteproduct(id:any){
-    console.log("Produit supprimé!");
+  deleteproduct(id:string){
+    this.productService.deleteProduct(id).subscribe({
+      next: (res:any) =>{
+        this.loadProducts();
+        alert("Produit supprimé avec succès!");
+      },
+      error: (err) => {
+        console.log(err);
+        alert("Erreur supprimer un produit");
+      }
+    })
   }
 }
