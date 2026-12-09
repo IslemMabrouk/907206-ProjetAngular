@@ -1,5 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { ProductService } from '../../services/product-service';
+import { Product } from '../../interfaces/product';
 
 @Component({
   imports: [],
@@ -11,15 +13,29 @@ export class ProductsTable {
 
   // constructor(private router:Router){}
   private router = inject(Router);
+  private productService = inject(ProductService);
   isConnected:boolean=true;
 
-  productsTab:any[]=[];
+  productsTab = signal<Product[]>([]);
 
   ngOnInit(){
-    this.productsTab =JSON.parse(localStorage.getItem('productsList') || '[]');
-    console.log(this.productsTab);
+    // this.productsTab =JSON.parse(localStorage.getItem('productsList') || '[]');
+     this.productService.getAllProducts().subscribe({
+      next : (res:any) =>{
+        console.log("reponse : ",res);
+        
+        this.productsTab.set(res);
+      },
+      error : (err) => {
+        console.log(err);
+        alert("Erreur recupération de la liste des produits");
+      }
+    })
+   
     
   }
+
+
 
   getPriceStyle(price:number){
     if (price<= 10) {

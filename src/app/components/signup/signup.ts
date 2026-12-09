@@ -2,6 +2,7 @@ import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { userService } from '../../services/user-service';
 
 @Component({
   imports: [ReactiveFormsModule, JsonPipe],
@@ -13,6 +14,8 @@ export class Signup {
 
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
+  private userService =inject(userService);
+
   signupForm!:FormGroup;
   users:any[]=[];
 
@@ -66,11 +69,25 @@ export class Signup {
     }
     console.log(userFinal);
 
-    this.users = JSON.parse(localStorage.getItem('usersList') || '[]');
-    this.users.push(userFinal);
-    localStorage.setItem("usersList", JSON.stringify(this.users));
-    this.signupForm.reset();
-    this.router.navigate(["/signin"]);
+    // Appel au service
+    this.userService.addUser(userFinal).subscribe({
+      next : (res:any) => {
+        alert("Inscription réussie!");
+        this.router.navigate(["/signin"]);
+      },
+      error : (err) => {
+        console.log(err);
+        alert("Erreur Inscription!")
+      }
+    })
+
+
+    // Méthode avec LS
+    // this.users = JSON.parse(localStorage.getItem('usersList') || '[]');
+    // this.users.push(userFinal);
+    // localStorage.setItem("usersList", JSON.stringify(this.users));
+    // this.signupForm.reset();
+    // this.router.navigate(["/signin"]);
     
   }
 }

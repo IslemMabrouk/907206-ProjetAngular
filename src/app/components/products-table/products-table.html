@@ -20,7 +20,7 @@
         <!-- productsTab : Tableau à parcourir -->
         <!-- track product.id : Permet à Angular d'identifier chaque produit grace à son id -->
         <!-- let i=$index : Permet de récupérer l'index (position) de chaque élement du tableau -->
-        @for(product of productsTab; track product.id; let i=$index ){
+        @for(product of productsTab(); track product.id; let i=$index ){
         <tr>
             <th scope="row">{{ product.id }}</th>
             <td>{{ product.name }}</td>

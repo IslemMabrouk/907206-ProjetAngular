@@ -8,7 +8,7 @@ import { Product } from '../interfaces/product';
 export class ProductService {
 
     // Destination / Adresse
-    productURL:string = "http:localhost:3000/products";
+    productURL:string = "http://localhost:3000/products";
     // obj !:Product; //exemple
 
     // Livreur

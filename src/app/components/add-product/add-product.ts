@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../../services/product-service';
 
 @Component({
   imports: [FormsModule],
@@ -10,6 +11,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class AddProduct {
   private activatedRoute = inject(ActivatedRoute);
+  private productService = inject(ProductService);
 
   products:any[]=[];
   product:any={};
@@ -22,7 +24,7 @@ export class AddProduct {
     // Récupérer les infos du produit à partir de son ID
     this.products = JSON.parse(localStorage.getItem('productsList') || '[]');
     if (this.productID) {
-       this.product = this.products.find((p:any) => p.id == this.productID);
+      this.product = this.products.find((p:any) => p.id == this.productID);
     }
     
   }
@@ -40,12 +42,29 @@ export class AddProduct {
       localStorage.setItem("productsList", JSON.stringify(this.products));
       alert("Produit Modifier !")
     } else{
-    // Ajouter un nouveau produit
-    this.product.id = Date.now();
-    this.products.push(this.product);
-    localStorage.setItem("productsList", JSON.stringify(this.products));
-    alert("Produit ajouté!");
-    productForm.resetForm();
+      // Ajout du produit
+
+      // Appel au Service
+      this.productService.addProduct(productForm.value).subscribe({
+        next: (res:any) => {
+          alert("Produit ajouté avec succès!");
+          productForm.resetForm();
+        },
+        error: (err) =>{
+          console.log(err);
+          alert("Erreur ajout du produit");
+        }
+      })
+      
+
+
+
+    // Ajouter un nouveau produit Avec LocalStorage
+    // this.product.id = Date.now();
+    // this.products.push(this.product);
+    // localStorage.setItem("productsList", JSON.stringify(this.products));
+    // alert("Produit ajouté!");
+    // productForm.resetForm();
     }
   }
 }
