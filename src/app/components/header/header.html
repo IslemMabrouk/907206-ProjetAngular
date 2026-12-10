@@ -21,6 +21,7 @@
                     <li class="nav-item">
                         <a routerLink="/products">Produits</a>
                     </li>
+                    @if (authService.connectedUser()?.role === "admin") {
                     <li class="nav-item dropdown">
                         <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
@@ -31,8 +32,9 @@
                             <li><a class="dropdown-item" routerLink="/admin">Admin</a></li>
                         </ul>
                     </li>
+                    }
                     <!-- Si l'utilisateur NON connecté -->
-                     @if (!getConnectedUser()) {
+                     @if (!authService.connectedUser()) {
                     <li class="nav-item">
                         <a routerLink="/signup">Inscription</a>
                     </li>
@@ -44,9 +46,9 @@
                         <a routerLink="">Contact</a>
                     </li>
                     <!-- si l'utilisateur est connecté -->
-                    @if (getConnectedUser()) {
+                    @if (authService.connectedUser()) {
                     <li class="user-menu">
-                        <span>Bonjour {{getConnectedUser().userName}}</span>
+                        <span>Bonjour {{authService.connectedUser().userName}}</span>
                         <div>
                         <i class="fa-solid fa-cart-arrow-down" title="Voir mon panier"></i>
                         </div>

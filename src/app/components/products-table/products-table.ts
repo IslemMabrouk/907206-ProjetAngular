@@ -16,7 +16,7 @@ export class ProductsTable {
   private productService = inject(ProductService);
   isConnected:boolean=true;
 
-  productsTab = signal<Product[]>([]);
+  productsTab = signal<Product[]>([]); //signal() => créer un Signal
 
   ngOnInit(){
     // this.productsTab =JSON.parse(localStorage.getItem('productsList') || '[]');

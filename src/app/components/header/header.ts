@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   imports: [RouterLink],
@@ -9,15 +10,13 @@ import { Router, RouterLink } from '@angular/router';
 })
 export class Header {
   private router = inject(Router);
+  authService = inject(AuthService);
 
 
-  getConnectedUser(){
-    const user = JSON.parse(localStorage.getItem('connectedUser') || 'null');
-    return user;
-  }
+
 
   logout(){
-    localStorage.removeItem('connectedUser');
+    this.authService.logoutAuth();
     this.router.navigate(['/signin']);
   }
 
