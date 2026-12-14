@@ -32,7 +32,7 @@
                 <h2>{{product.name}}</h2>
                 <p>{{product.description}}</p>
                 <p>Prix : {{product.price}}£</p>
-                <button type="button">Ajouter au panier</button>
+                <button type="button" (click)="addToCart(product)">Ajouter au panier</button>
             </div>
         </div>
     </div>

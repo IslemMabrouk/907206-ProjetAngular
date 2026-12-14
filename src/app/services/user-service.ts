@@ -32,7 +32,7 @@ export class UserService {
         return this.httpClient.get(this.userURl, {
             params: {
                 email: signinData.email,
-                pwd: signinData.pwd
+                
             }
         });
     };

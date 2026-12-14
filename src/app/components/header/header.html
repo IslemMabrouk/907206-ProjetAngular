@@ -49,8 +49,10 @@
                     @if (authService.connectedUser()) {
                     <li class="user-menu">
                         <span>Bonjour {{authService.connectedUser().userName}}</span>
-                        <div>
-                        <i class="fa-solid fa-cart-arrow-down" title="Voir mon panier"></i>
+                        <div class="cart-icon">
+                            <i class="fa-solid fa-cart-arrow-down" title="Voir mon panier"></i>
+                            <!-- Nombre des produits ajoutés au panier -->
+                            <span class="cart-badge">{{cartService.cartCount()}}</span> 
                         </div>
                         <button (click)="logout()">Déconnexion</button>
                     </li>

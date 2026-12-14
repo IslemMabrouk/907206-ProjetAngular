@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Product } from '../interfaces/product';
+import { filter, map } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
@@ -16,10 +17,35 @@ export class ProductService {
 
 
     // Récupération de la liste des produits
-    getAllProducts(){
+    // getAllProducts(){
         // this.obj.getPriceWithTax(); //exemple
-        return this.httpClient.get<Product[]>(this.productURL);
+        // return this.httpClient.get<Product[]>(this.productURL).pipe(
+        //     map( products => 
+        //         products.map(product =>{
+                    // Modifier directement les élements de la liste
+                    // product.name = product.name.toUpperCase();
+                    // return product;
+                // })
+            // )
+
+        // );
+    // }
+
+
+     getAllProducts(){
+        return this.httpClient.get<Product[]>(this.productURL).pipe(
+            filter(product => product.stock > 0),
+            map( products => 
+                products.map(product =>({
+                    ...product,
+                    priceWithTax : product.price * 1.19,
+                    isAvailable : product.stock > 0,
+                }))
+            ),
+            // map(products => products.filter(product => product.isAvailable))
+        );
     }
+
 
     //Reponse : string, boolean, produitObj + id (auto généré)
     addProduct(productObj:Product){

@@ -4,6 +4,7 @@ export interface Product {
     price:number;
     description:string;
     imgURl:string;
+    stock:number;
 
 
     // déclaration d'une méthode

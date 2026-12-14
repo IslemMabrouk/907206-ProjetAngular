@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { Reviews } from '../reviews/reviews';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from '../../services/product-service';
+import { CartService } from '../../services/cart-service';
 
 @Component({
   imports: [Reviews],
@@ -14,6 +15,7 @@ export class ProductInfo {
   private activatedRoute = inject(ActivatedRoute);
   private productService = inject(ProductService);
   private cdr = inject(ChangeDetectorRef);
+  private cartService = inject(CartService);
 
   productID:any;
   products:any[]=[];
@@ -41,6 +43,10 @@ export class ProductInfo {
     // this.product = this.products.find((p:any) => p.id == this.productID);
     // console.log( this.product);
     
+  }
+
+  addToCart(productObj:any){
+    this.cartService.addToCartServ();
   }
 
 }
